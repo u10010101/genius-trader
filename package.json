@@ -1,0 +1,22 @@
+{
+  "name": "genius-trader-v5-3",
+  "version": "5.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "standalone": "python3 build_single.py",
+    "pages": "python3 build_single.py && mkdir -p docs && cp play.html docs/index.html && touch docs/.nojekyll",
+    "smoke": "node tests/smoke.mjs",
+    "calibration": "node tests/calibration.mjs",
+    "title-calibration": "node tests/title-calibration.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {}
+}

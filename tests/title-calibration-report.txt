@@ -1,0 +1,17 @@
+
+> genius-trader-v5@5.0.0 title-calibration
+> node tests/title-calibration.mjs
+
+Seeds: 3000; candidate sell frames: 5403000
+one-move     0.075% (4039)
+genius       0.644% (34811)
+stock-god    3.963% (214102)
+skilled      9.225% (498403)
+calm         16.416% (886939)
+participant  69.678% (3764706)
+
+By amplitude profile:
+FLAT     one-move=0.06%  genius=0.16%  stock-god=1.17%  skilled=4.74%  calm=15.68%  participant=78.18%
+TREND    one-move=0.08%  genius=0.86%  stock-god=5.21%  skilled=11.02%  calm=16.29%  participant=66.54%
+NORMAL   one-move=0.07%  genius=0.68%  stock-god=4.46%  skilled=10.45%  calm=17.25%  participant=67.10%
+EXTREME  one-move=0.09%  genius=0.99%  stock-god=4.69%  skilled=9.15%  calm=14.90%  participant=70.18%

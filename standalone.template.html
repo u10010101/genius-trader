@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#070b18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="天才交易员：30 秒未知行情，一局只有一次卖出机会。" />
+  <title>天才交易员</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <main id="startScreen" class="screen start-screen">
+      <section class="start-card">
+        <div class="start-symbol" aria-hidden="true"><span>30</span></div>
+        <div class="start-kicker">NERVE / 30</div>
+        <h1>天才交易员</h1>
+        <p>开盘之后，只有一次卖出机会。</p>
+        <form id="seedForm" class="start-form">
+          <button class="start-btn" type="submit"><span>开始</span><i>↗</i></button>
+          <details class="seed-fold"><summary>固定 Seed</summary><input id="seedInput" inputmode="text" autocomplete="off" placeholder="留空则随机"></details>
+        </form>
+      </section>
+    </main>
+
+    <main id="playScreen" class="screen play-screen" hidden>
+      <section class="market-shell">
+        <header class="market-head">
+          <div class="market-identity">
+            <div class="nerve-line">NERVE <span>/ 30</span></div>
+            <div class="stock-line"><strong id="stockName">—</strong><span id="stockCode">—</span></div>
+          </div>
+          <div id="timerRing" class="timer-ring"><b id="countdown">30.0</b></div>
+        </header>
+        <div id="chartCard" class="chart-card">
+          <canvas id="chart" aria-label="实时价格走势"></canvas>
+          <div id="captureWash" class="capture-wash" aria-hidden="true"></div>
+          <div id="sellFlash" class="sell-flash">已卖出</div>
+        </div>
+        <div class="market-readout">
+          <div class="price-block"><div class="price-line"><span id="priceDirection" class="direction">•</span><strong id="displayPrice">100.00</strong></div><span class="price-caption">开盘 100.00</span></div>
+          <b id="currentReturn" class="market-return">+0.00%</b>
+        </div>
+        <button id="sellBtn" class="sell-btn"><span id="sellMain">卖出</span></button>
+      </section>
+    </main>
+
+    <main id="resultScreen" class="screen result-screen" hidden>
+      <section class="result-card">
+        <div id="resultTitle" class="trader-title">—</div>
+        <div class="result-heading">
+          <div class="result-metric"><span>我的收益</span><strong id="resultActual">—</strong></div>
+          <div class="result-divider"></div>
+          <div class="result-metric best"><span>最优收益</span><strong id="resultBest">—</strong></div>
+        </div>
+        <div class="result-chart"><canvas id="resultChart" aria-label="完整行情波形图"></canvas></div>
+        <div id="resultSeed" class="result-seed">SEED&nbsp;&nbsp;—</div>
+        <button id="newSeedBtn" class="again-btn"><span>再来一局</span><i>↗</i></button>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
