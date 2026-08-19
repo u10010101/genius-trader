@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
   <meta name="theme-color" content="#070b18" />
   <meta name="color-scheme" content="dark" />
-  <meta name="description" content="天才交易员：30 秒未知行情，一局只有一次卖出机会。" />
-  <title>天才交易员</title>
+  <meta name="description" content="天才交易员 V6：10 万美元，5 个市场，最后你能带走多少？" />
+  <title>天才交易员 V6</title>
   <style>
 :root{
   --bg:#070b18;--bg2:#0a1022;--panel:#0c1327;--panel2:#090f20;
@@ -56,19 +56,24 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 @media(max-width:350px){.shell{padding-left:9px;padding-right:9px}.chart-card{border-radius:18px}.price-line strong{font-size:34px}.result-heading{gap:11px}.result-metric strong{font-size:33px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
+/* V6 · five-market bankroll challenge */
+.money-symbol span{font-size:25px;font-weight:780;color:#f2dea0}.start-stake{margin:17px 0 0;font-size:44px;line-height:1;font-weight:790;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#f8fafc}.start-card .start-stake+p{margin-top:12px}.bankroll-mini{font-size:9px;color:#6f7b91;font-variant-numeric:tabular-nums;letter-spacing:.035em;margin-top:1px}.round-eyebrow{margin:0 0 8px;font-size:9px;letter-spacing:.18em;color:#67738a;font-weight:750}.bankroll-after{display:flex;align-items:baseline;justify-content:center;gap:9px;margin:-1px 0 10px}.bankroll-after span{font-size:10px;color:#737f95}.bankroll-after strong{font-size:22px;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#edf1f8}.final-screen{display:grid;place-items:center;padding:30px 5px 36px}.final-card{width:100%;max-width:385px;text-align:center;animation:fadeUp .42s cubic-bezier(.2,.8,.2,1) both}.final-kicker{font-size:9px;letter-spacing:.2em;color:#6c778d;font-weight:760;margin-bottom:19px}.final-label{font-size:11px;color:#8993a7;letter-spacing:.08em;margin-bottom:8px}.final-money{font-size:58px;line-height:.98;font-weight:820;letter-spacing:-.065em;font-variant-numeric:tabular-nums;text-shadow:0 8px 30px rgba(0,0,0,.28)}.final-return{font-size:20px;font-weight:770;margin-top:10px;font-variant-numeric:tabular-nums}.final-baseline{margin-top:7px;font-size:10px;color:#647086}.equity-card{height:132px;margin:24px 0 12px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0b1329,#080e1e);box-shadow:var(--shadow);padding:8px}.equity-line{width:100%;height:100%;display:block}.equity-mid{stroke:rgba(210,222,248,.08);stroke-width:1;stroke-dasharray:4 5}.equity-path{fill:none;stroke:#dbe4f4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.equity-dot{fill:#f4d878;stroke:#0a1022;stroke-width:1.5}.round-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}.round-chip{padding:8px 3px 7px;border:1px solid rgba(210,222,248,.09);border-radius:10px;background:rgba(255,255,255,.016);display:grid;gap:3px}.round-chip span{font-size:8px;color:#5f6a80}.round-chip b{font-size:10px;font-variant-numeric:tabular-nums}.final-note{font-size:9px;color:#5d687d;margin:0 0 13px}
+@media(max-height:720px){.start-stake{font-size:38px}.final-money{font-size:49px}.equity-card{height:110px;margin-top:18px}.final-screen{padding-top:18px}.bankroll-after{margin-top:-4px}}
+
 </style>
 </head>
 <body>
   <div class="shell">
     <main id="startScreen" class="screen start-screen">
       <section class="start-card">
-        <div class="start-symbol" aria-hidden="true"><span>30</span></div>
-        <div class="start-kicker">NERVE / 30</div>
+        <div class="start-symbol money-symbol" aria-hidden="true"><span>$</span></div>
+        <div class="start-kicker">GENIUS TRADER / V6</div>
         <h1>天才交易员</h1>
-        <p>开盘之后，只有一次卖出机会。</p>
+        <div class="start-stake">$100,000</div>
+        <p>5 个市场。每局盈亏都会带到下一局。<br>最后，你能带走多少？</p>
         <form id="seedForm" class="start-form">
-          <button class="start-btn" type="submit"><span>开始</span><i>↗</i></button>
-          <details class="seed-fold"><summary>固定 Seed</summary><input id="seedInput" inputmode="text" autocomplete="off" placeholder="留空则随机"></details>
+          <button class="start-btn" type="submit"><span>开始挑战</span><i>↗</i></button>
+          <details class="seed-fold"><summary>固定 Seed</summary><input id="seedInput" inputmode="text" autocomplete="off" placeholder="留空则随机 · 可复现完整五局"></details>
         </form>
       </section>
     </main>
@@ -77,8 +82,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
       <section class="market-shell">
         <header class="market-head">
           <div class="market-identity">
-            <div class="nerve-line">NERVE <span>/ 30</span></div>
+            <div class="nerve-line">NERVE <span id="roundLine">/ 30 · ROUND 1/5</span></div>
             <div class="stock-line"><strong id="stockName">—</strong><span id="stockCode">—</span></div>
+            <div id="bankrollMini" class="bankroll-mini">资产&nbsp; $100,000</div>
           </div>
           <div id="timerRing" class="timer-ring"><b id="countdown">30.0</b></div>
         </header>
@@ -97,6 +103,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
     <main id="resultScreen" class="screen result-screen" hidden>
       <section class="result-card">
+        <div id="roundEyebrow" class="round-eyebrow">ROUND 1 / 5</div>
         <div id="resultTitle" class="trader-title">—</div>
         <div class="result-heading">
           <div class="result-metric"><span>我的收益</span><strong id="resultActual">—</strong></div>
@@ -104,8 +111,24 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
           <div class="result-metric best"><span>最优收益</span><strong id="resultBest">—</strong></div>
         </div>
         <div class="result-chart"><canvas id="resultChart" aria-label="完整行情波形图"></canvas></div>
+        <div class="bankroll-after"><span>当前资产</span><strong id="bankrollAfter">$100,000</strong></div>
         <div id="resultSeed" class="result-seed">SEED&nbsp;&nbsp;—</div>
-        <button id="newSeedBtn" class="again-btn"><span>再来一局</span><i>↗</i></button>
+        <button id="continueBtn" class="again-btn"><span id="continueMain">下一局</span><i>↗</i></button>
+      </section>
+    </main>
+
+    <main id="finalScreen" class="screen final-screen" hidden>
+      <section class="final-card">
+        <div class="final-kicker">5 / 5 · FINAL</div>
+        <div class="final-label">最终资产</div>
+        <div id="finalMoney" class="final-money">$100,000</div>
+        <div id="finalReturn" class="final-return">+0.00%</div>
+        <div class="final-baseline">从 $100,000 开始</div>
+        <div class="equity-card"><svg id="equityLine" class="equity-line" viewBox="0 0 320 112" role="img" aria-label="五局资产轨迹"></svg></div>
+        <div id="roundStrip" class="round-strip"></div>
+        <div id="finalNote" class="final-note">—</div>
+        <div id="finalSeed" class="result-seed">SEED&nbsp;&nbsp;—</div>
+        <button id="restartBtn" class="again-btn"><span>再来一场</span><i>↗</i></button>
       </section>
     </main>
   </div>
@@ -192,6 +215,55 @@ class PRNG {
 }
 
 
+// ---- src/game/session.js ----
+
+
+const SESSION_ROUNDS = 5
+const INITIAL_BANKROLL = 100000
+const MARKET_TYPE = Object.freeze({
+  BULL: 'BULL',
+  BEAR: 'BEAR',
+  SIDEWAYS: 'SIDEWAYS',
+  RANDOM: 'RANDOM'
+})
+
+function shuffle(prng, values) {
+  const result = [...values]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = prng.int(0, i)
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
+function planSession(masterSeed) {
+  const seed = Number(masterSeed) >>> 0
+  const prng = new PRNG((seed ^ 0x6a09e667) >>> 0)
+  const types = shuffle(prng, [
+    MARKET_TYPE.BULL,
+    MARKET_TYPE.BEAR,
+    MARKET_TYPE.SIDEWAYS,
+    MARKET_TYPE.RANDOM,
+    MARKET_TYPE.RANDOM
+  ])
+  const rounds = types.map((marketType, index) => ({
+    index,
+    marketType,
+    seed: prng.nextU32() >>> 0
+  }))
+  return Object.freeze({
+    seed,
+    rounds: Object.freeze(rounds.map(Object.freeze))
+  })
+}
+
+function settleBankroll(bankroll, startPrice, soldPrice) {
+  const safeBankroll = Math.max(0, Number(bankroll) || 0)
+  const factor = Number(soldPrice) / Number(startPrice)
+  return safeBankroll * (Number.isFinite(factor) ? factor : 1)
+}
+
+
 // ---- src/game/regimes.js ----
 const REGIME = Object.freeze({
   ACCUMULATION: 'ACCUMULATION',
@@ -248,16 +320,28 @@ const TRANSITIONS = Object.freeze({
   PANIC: [REGIME.RANGE, REGIME.ACCUMULATION, REGIME.TREND]
 });
 
-function planAmplitudeProfile(prng) {
-  const roll = prng.float();
-  let cumulative = 0;
+function planAmplitudeProfile(prng, marketType = 'RANDOM') {
   let type = AMPLITUDE_PROFILE.NORMAL;
-  for (const candidate of Object.values(AMPLITUDE_PROFILE)) {
-    cumulative += PROFILE_SETTINGS[candidate].weight;
-    if (roll < cumulative) { type = candidate; break; }
+  let direction = prng.float() < 0.5 ? -1 : 1;
+
+  if (marketType === 'BULL') {
+    type = AMPLITUDE_PROFILE.TREND;
+    direction = 1;
+  } else if (marketType === 'BEAR') {
+    type = AMPLITUDE_PROFILE.TREND;
+    direction = -1;
+  } else if (marketType === 'SIDEWAYS') {
+    type = AMPLITUDE_PROFILE.FLAT;
+  } else {
+    const roll = prng.float();
+    let cumulative = 0;
+    for (const candidate of Object.values(AMPLITUDE_PROFILE)) {
+      cumulative += PROFILE_SETTINGS[candidate].weight;
+      if (roll < cumulative) { type = candidate; break; }
+    }
   }
+
   const settings = PROFILE_SETTINGS[type];
-  const direction = prng.float() < 0.5 ? -1 : 1;
   return {
     type,
     label: PROFILE_LABELS[type],
@@ -618,12 +702,12 @@ function freezeMarket(market) {
   return Object.freeze(market)
 }
 
-function generateMarket({ seed, durationSec = 30, fps = 60 } = {}) {
+function generateMarket({ seed, durationSec = 30, fps = 60, marketType = 'RANDOM' } = {}) {
   const resolvedSeed = Number.isFinite(seed) ? seed >>> 0 : 0
   const startPrice = OPEN_PRICE
   const prng = new PRNG(resolvedSeed)
   const totalSteps = Math.floor(durationSec * fps)
-  const amplitudeProfile = planAmplitudeProfile(prng)
+  const amplitudeProfile = planAmplitudeProfile(prng, marketType)
   const regimeSegments = planRegimes(prng, totalSteps, fps, amplitudeProfile)
   const regimeSequence = expandRegimes(regimeSegments, totalSteps)
   const events = planEvents(prng, durationSec, fps, amplitudeProfile)
@@ -663,6 +747,31 @@ function generateMarket({ seed, durationSec = 30, fps = 60 } = {}) {
     lastReturn = logReturn
   }
 
+  // V6 macro guardrail: forced rounds must read as bull / bear / sideways at the
+  // whole-round level, while preserving the original local regimes and events.
+  // Only add the minimum smooth log-price tilt needed when randomness overwhelms
+  // the requested macro direction.
+  if (marketType === 'BULL' || marketType === 'BEAR') {
+    const targetReturn = marketType === 'BULL' ? 0.08 : -0.08
+    const currentLogReturn = Math.log(prices[totalSteps] / OPEN_PRICE)
+    const targetLogReturn = Math.log(1 + targetReturn)
+    const needsTilt = marketType === 'BULL'
+      ? currentLogReturn < targetLogReturn
+      : currentLogReturn > targetLogReturn
+    if (needsTilt) {
+      const delta = targetLogReturn - currentLogReturn
+      for (let i = 1; i <= totalSteps; i++) {
+        const progress = i / totalSteps
+        prices[i] = Math.max(PRICE_FLOOR, Math.min(PRICE_CAP, prices[i] * Math.exp(delta * progress ** 1.35)))
+      }
+      for (let i = 1; i <= totalSteps; i++) {
+        const r = Math.log(prices[i] / prices[i - 1])
+        const prev = i > 1 ? Math.log(prices[i - 1] / prices[i - 2]) : 0
+        volatility[i] = Math.abs(r) * 100 + Math.abs(prev) * 45
+      }
+    }
+  }
+
   let maxIndex = 0
   let minIndex = 0
   for (let i = 1; i < prices.length; i++) {
@@ -673,6 +782,7 @@ function generateMarket({ seed, durationSec = 30, fps = 60 } = {}) {
   const partial = { prices, regimeSequence, events: eventLayer.events, amplitudeProfile }
   return freezeMarket({
     seed: resolvedSeed,
+    marketType,
     durationSec,
     fps,
     startPrice,
@@ -794,43 +904,59 @@ function renderResultWaveform({ canvas, prices, soldIndex, maxIndex, startPrice 
 
 
 
+
 const $ = s => document.querySelector(s)
 const el = {
-  startScreen: $('#startScreen'), playScreen: $('#playScreen'), resultScreen: $('#resultScreen'),
+  startScreen: $('#startScreen'), playScreen: $('#playScreen'), resultScreen: $('#resultScreen'), finalScreen: $('#finalScreen'),
   seedForm: $('#seedForm'), seedInput: $('#seedInput'), stockName: $('#stockName'), stockCode: $('#stockCode'),
-  countdown: $('#countdown'), timerRing: $('#timerRing'), displayPrice: $('#displayPrice'), currentReturn: $('#currentReturn'), priceDirection: $('#priceDirection'),
+  roundLine: $('#roundLine'), bankrollMini: $('#bankrollMini'), countdown: $('#countdown'), timerRing: $('#timerRing'),
+  displayPrice: $('#displayPrice'), currentReturn: $('#currentReturn'), priceDirection: $('#priceDirection'),
   chart: $('#chart'), chartCard: $('#chartCard'), sellBtn: $('#sellBtn'), sellMain: $('#sellMain'), sellFlash: $('#sellFlash'), captureWash: $('#captureWash'),
-  resultTitle: $('#resultTitle'), resultActual: $('#resultActual'), resultBest: $('#resultBest'), resultChart: $('#resultChart'), resultSeed: $('#resultSeed'), newSeedBtn: $('#newSeedBtn')
+  roundEyebrow: $('#roundEyebrow'), resultTitle: $('#resultTitle'), resultActual: $('#resultActual'), resultBest: $('#resultBest'), resultChart: $('#resultChart'),
+  bankrollAfter: $('#bankrollAfter'), resultSeed: $('#resultSeed'), continueBtn: $('#continueBtn'), continueMain: $('#continueMain'),
+  finalMoney: $('#finalMoney'), finalReturn: $('#finalReturn'), equityLine: $('#equityLine'), roundStrip: $('#roundStrip'), finalNote: $('#finalNote'), finalSeed: $('#finalSeed'), restartBtn: $('#restartBtn')
 }
-let phase='start', market=null, t0=0, soldIndex=null, soldPrice=null, manualSold=false, freezeUntilMs=0, freezePrice=null, raf=0, audioCtx=null, lastTick={i:0,p:100}
+
+let phase='start', session=null, roundIndex=0, bankroll=INITIAL_BANKROLL, history=[], roundSettlement=null
+let market=null, t0=0, soldIndex=null, soldPrice=null, manualSold=false, freezeUntilMs=0, freezePrice=null, raf=0, audioCtx=null, lastTick={i:0,p:100}
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v))
 const pct=v=>`${v>=0?'+':''}${(v*100).toFixed(2)}%`
 const price=v=>Number(v).toFixed(2)
+const money=v=>`$${Math.round(v).toLocaleString('en-US')}`
 
 function show(name){
   phase=name
   el.startScreen.hidden=name!=='start'
   el.playScreen.hidden=name!=='play'
   el.resultScreen.hidden=name!=='result'
+  el.finalScreen.hidden=name!=='final'
   document.body.dataset.phase=name
   window.scrollTo({top:0,behavior:'auto'})
 }
 function primeAudio(){try{audioCtx ||= new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch{}}
 function playClick(){try{primeAudio();const osc=audioCtx.createOscillator(),amp=audioCtx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(720,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(520,audioCtx.currentTime+.025);amp.gain.setValueAtTime(.012,audioCtx.currentTime);amp.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.032);osc.connect(amp).connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.035)}catch{}}
-function openMarket(seed){
-  market=generateMarket({seed,durationSec:30,fps:60})
-  soldIndex=null;soldPrice=null;manualSold=false;freezePrice=null;freezeUntilMs=0;lastTick={i:0,p:100}
-  const stock=pickDecorativeStock(seed)
+
+function openRound(round, index){
+  roundIndex=index
+  market=generateMarket({seed:round.seed,durationSec:30,fps:60,marketType:round.marketType})
+  soldIndex=null;soldPrice=null;manualSold=false;freezePrice=null;freezeUntilMs=0;lastTick={i:0,p:100};roundSettlement=null
+  const stock=pickDecorativeStock(round.seed)
   el.stockName.textContent=stock.name
   el.stockCode.textContent=stock.code
+  el.roundLine.textContent=`/ 30 · ROUND ${index+1}/${SESSION_ROUNDS}`
+  el.bankrollMini.textContent=`资产  ${money(bankroll)}`
+  el.sellBtn.disabled=false;el.sellMain.textContent='卖出';el.sellFlash.classList.remove('show');el.captureWash.classList.remove('show');el.chartCard.classList.remove('capture')
+  t0=performance.now();show('play');cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)
   return market
 }
+
 function startGame(event){
   event?.preventDefault?.();primeAudio()
-  const parsed=parseSeedInput(el.seedInput.value), seed=parsed.kind==='random'?seedFromCrypto():parsed.seed
-  openMarket(seed);t0=performance.now();el.sellBtn.disabled=false;el.sellMain.textContent='卖出';el.sellFlash.classList.remove('show');el.captureWash.classList.remove('show');el.chartCard.classList.remove('capture')
-  show('play');playClick();if(navigator.vibrate)navigator.vibrate([12,16,12]);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)
+  const parsed=parseSeedInput(el.seedInput.value), masterSeed=parsed.kind==='random'?seedFromCrypto():parsed.seed
+  session=planSession(masterSeed);roundIndex=0;bankroll=INITIAL_BANKROLL;history=[];roundSettlement=null
+  openRound(session.rounds[0],0);playClick();if(navigator.vibrate)navigator.vibrate([12,16,12])
 }
+
 function sell(){
   if(!market||soldIndex!==null||phase!=='play')return
   primeAudio();const elapsed=limit((performance.now()-t0)/1000,0,market.durationSec),visibleIndex=limit(Math.floor(elapsed*market.fps),0,market.prices.length-1)
@@ -840,6 +966,7 @@ function sell(){
   setTimeout(()=>{el.sellFlash.classList.remove('show');el.chartCard.classList.remove('capture')},430)
   playClick();if(navigator.vibrate)navigator.vibrate([20,10,20])
 }
+
 function loop(time){
   if(phase!=='play'||!market)return
   const elapsed=limit((time-t0)/1000,0,market.durationSec),visibleIndex=limit(Math.floor(elapsed*market.fps),0,market.prices.length-1),currentPrice=market.prices[visibleIndex]||100,display=freezePrice!==null&&time<freezeUntilMs?freezePrice:currentPrice,ret=currentPrice/market.startPrice-1
@@ -851,17 +978,69 @@ function loop(time){
   if(elapsed>=market.durationSec){settle();return}
   raf=requestAnimationFrame(loop)
 }
-function settle(){const finalIndex=market.prices.length-1,settleIndex=soldIndex===null?finalIndex:soldIndex;soldIndex=settleIndex;soldPrice=market.prices[settleIndex];showResult()}
-function showResult(){cancelAnimationFrame(raf);const bestPrice=market.prices[market.maxIndex],s=calculateResultSummary({startPrice:market.startPrice,principal:10000,soldPrice,bestPrice}),title=evaluateTraderTitle({prices:market.prices,startPrice:market.startPrice,soldIndex,maxIndex:market.maxIndex,fps:market.fps,manualSold});el.resultTitle.textContent=title.label;el.resultTitle.className=`trader-title title-${title.key} ${title.hidden?'secret':''}`;el.resultActual.textContent=pct(s.actualReturn);el.resultActual.className=s.actualReturn>=0?'up':'down';el.resultBest.textContent=pct(s.bestReturn);el.resultSeed.textContent=`SEED  ${market.seed}`;show('result');requestAnimationFrame(()=>renderResultWaveform({canvas:el.resultChart,prices:market.prices,soldIndex,maxIndex:market.maxIndex,startPrice:market.startPrice}))}
-function newGame(){playClick();el.seedInput.value='';show('start')}
-el.seedForm.addEventListener('submit',startGame);el.sellBtn.addEventListener('click',sell);el.newSeedBtn.addEventListener('click',newGame);window.addEventListener('resize',()=>{if(phase==='result'&&market)renderResultWaveform({canvas:el.resultChart,prices:market.prices,soldIndex,maxIndex:market.maxIndex,startPrice:market.startPrice})})
+
+function settle(){
+  const finalIndex=market.prices.length-1,settleIndex=soldIndex===null?finalIndex:soldIndex
+  soldIndex=settleIndex;soldPrice=market.prices[settleIndex]
+  const bankrollAfter=settleBankroll(bankroll,market.startPrice,soldPrice)
+  roundSettlement={bankrollBefore:bankroll,bankrollAfter,returnRate:soldPrice/market.startPrice-1,soldIndex,soldPrice,roundSeed:market.seed,marketType:market.marketType}
+  showResult()
+}
+
+function showResult(){
+  cancelAnimationFrame(raf)
+  const bestPrice=market.prices[market.maxIndex]
+  const s=calculateResultSummary({startPrice:market.startPrice,principal:bankroll,soldPrice,bestPrice})
+  const title=evaluateTraderTitle({prices:market.prices,startPrice:market.startPrice,soldIndex,maxIndex:market.maxIndex,fps:market.fps,manualSold})
+  el.roundEyebrow.textContent=`ROUND ${roundIndex+1} / ${SESSION_ROUNDS}`
+  el.resultTitle.textContent=title.label;el.resultTitle.className=`trader-title title-${title.key} ${title.hidden?'secret':''}`
+  el.resultActual.textContent=pct(s.actualReturn);el.resultActual.className=s.actualReturn>=0?'up':'down';el.resultBest.textContent=pct(s.bestReturn)
+  el.bankrollAfter.textContent=money(roundSettlement.bankrollAfter)
+  el.resultSeed.textContent=`SEED  ${session.seed}`
+  el.continueMain.textContent=roundIndex===SESSION_ROUNDS-1?'查看总成绩':'下一局'
+  show('result');requestAnimationFrame(()=>renderResultWaveform({canvas:el.resultChart,prices:market.prices,soldIndex,maxIndex:market.maxIndex,startPrice:market.startPrice}))
+}
+
+function continueGame(){
+  if(!roundSettlement||!session)return
+  playClick();history.push({...roundSettlement});bankroll=roundSettlement.bankrollAfter
+  if(roundIndex===SESSION_ROUNDS-1){showFinal();return}
+  openRound(session.rounds[roundIndex+1],roundIndex+1)
+}
+
+function drawEquity(values){
+  const width=320,height=112,pad=9,min=Math.min(...values),max=Math.max(...values),span=Math.max(1,max-min)
+  const pts=values.map((value,i)=>({x:pad+i*(width-pad*2)/Math.max(1,values.length-1),y:pad+(max-value)*(height-pad*2)/span}))
+  const poly=pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
+  el.equityLine.innerHTML=`<line x1="${pad}" y1="${height/2}" x2="${width-pad}" y2="${height/2}" class="equity-mid"></line><polyline points="${poly}" class="equity-path"></polyline>${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i===pts.length-1?4.1:2.8}" class="equity-dot"></circle>`).join('')}`
+}
+
+function showFinal(){
+  const totalReturn=bankroll/INITIAL_BANKROLL-1,values=[INITIAL_BANKROLL,...history.map(x=>x.bankrollAfter)],positive=history.filter(x=>x.returnRate>=0).length
+  el.finalMoney.textContent=money(bankroll);el.finalMoney.className=`final-money ${totalReturn>=0?'up':'down'}`
+  el.finalReturn.textContent=pct(totalReturn);el.finalReturn.className=`final-return ${totalReturn>=0?'up':'down'}`
+  el.finalSeed.textContent=`SEED  ${session.seed}`
+  el.finalNote.textContent=`${positive} 局盈利 · ${history.length-positive} 局亏损`
+  el.roundStrip.innerHTML=history.map((item,i)=>`<div class="round-chip"><span>${i+1}</span><b class="${item.returnRate>=0?'up':'down'}">${pct(item.returnRate)}</b></div>`).join('')
+  drawEquity(values);show('final')
+}
+
+function restart(){
+  playClick();session=null;roundIndex=0;bankroll=INITIAL_BANKROLL;history=[];roundSettlement=null;market=null;el.seedInput.value='';show('start')
+}
+
+el.seedForm.addEventListener('submit',startGame);el.sellBtn.addEventListener('click',sell);el.continueBtn.addEventListener('click',continueGame);el.restartBtn.addEventListener('click',restart)
+window.addEventListener('resize',()=>{if(phase==='result'&&market)renderResultWaveform({canvas:el.resultChart,prices:market.prices,soldIndex,maxIndex:market.maxIndex,startPrice:market.startPrice})})
 
 function startDebug(){
   const params=new URLSearchParams(window.location.search)
   if(!params.get('debug')){show('start');return}
-  const parsed=parseSeedInput(params.get('seed')||'123456789'), committed=openMarket(parsed.seed), debugElapsed=limit(Number(params.get('elapsed'))||12,0,30), sellSec=Number(params.get('sell'))
-  if(Number.isFinite(sellSec)&&sellSec>=0&&sellSec<=debugElapsed){soldIndex=Math.floor(sellSec*committed.fps);soldPrice=committed.prices[soldIndex];manualSold=true;el.sellBtn.disabled=true;el.sellMain.textContent='已卖出'}else{el.sellBtn.disabled=false;el.sellMain.textContent='卖出'}
-  t0=performance.now()-debugElapsed*1000;show('play');cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)
+  const parsed=parseSeedInput(params.get('seed')||'123456789');session=planSession(parsed.seed);bankroll=INITIAL_BANKROLL;history=[]
+  const debugRound=limit((Number(params.get('round'))||1)-1,0,SESSION_ROUNDS-1)
+  openRound(session.rounds[debugRound],debugRound)
+  const debugElapsed=limit(Number(params.get('elapsed'))||12,0,30),sellSec=Number(params.get('sell'))
+  if(Number.isFinite(sellSec)&&sellSec>=0&&sellSec<=debugElapsed){soldIndex=Math.floor(sellSec*market.fps);soldPrice=market.prices[soldIndex];manualSold=true;el.sellBtn.disabled=true;el.sellMain.textContent='已卖出'}
+  t0=performance.now()-debugElapsed*1000;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)
 }
 startDebug()
 
